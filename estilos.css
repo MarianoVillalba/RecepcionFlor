@@ -1,0 +1,595 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: white;
+
+    background:
+        radial-gradient(ellipse at top, #71334e, #32152e 55%, #150b1a);
+}
+
+/* INICIO */
+
+.inicio {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 25px;
+
+    background:
+        radial-gradient(circle at center, #672644, #190b20);
+
+    transition: opacity 1s, visibility 1s;
+}
+
+.inicio.oculto {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.corazon {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: latido 1.5s infinite;
+    filter: drop-shadow(0 0 20px #ff4d88);
+}
+
+.inicio h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 12vw, 100px);
+    color: #ffd4e3;
+    text-shadow: 0 0 25px #ff5595;
+}
+
+.inicio p {
+    font-size: 22px;
+    line-height: 1.6;
+    max-width: 500px;
+    margin: 20px 0 30px;
+}
+
+button {
+    padding: 17px 35px;
+    border: 2px solid #ffd1df;
+    border-radius: 50px;
+
+    background: linear-gradient(45deg, #a90f4c, #fa6596);
+    color: white;
+
+    font-family: Georgia, serif;
+    font-size: 18px;
+
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff5595;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px #ff5595;
+}
+
+.dedicatoria {
+    margin-top: 30px;
+    font-style: italic;
+    color: #ffc5d9;
+}
+
+/* SORPRESA */
+
+.sorpresa {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+
+    min-height: 100vh;
+    padding: 55px 15px;
+    text-align: center;
+}
+
+.sorpresa.visible {
+    display: flex;
+    animation: aparecer 1.5s ease;
+}
+
+.titulo-principal {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(40px, 8vw, 65px);
+    color: #ffdae8;
+    text-shadow: 0 0 20px #ff5595;
+    margin-bottom: 15px;
+}
+
+.estrellitas {
+    color: #ffdf9b;
+    font-size: 25px;
+    letter-spacing: 15px;
+    margin-bottom: 15px;
+}
+
+/* RAMO */
+
+.ramo {
+    position: relative;
+    width: 360px;
+    height: 420px;
+    margin: 0 auto 15px;
+
+    animation: subirRamo 2s ease both;
+}
+
+/* TALLOS */
+
+.tallo {
+    position: absolute;
+    width: 7px;
+    height: 230px;
+
+    left: 50%;
+    bottom: 35px;
+
+    transform-origin: bottom;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        90deg,
+        #193a20,
+        #6e9b4d,
+        #28512c
+    );
+
+    box-shadow: 1px 2px 4px #0007;
+    z-index: 1;
+}
+
+.t1 { transform: rotate(-38deg); }
+.t2 { transform: rotate(-27deg); }
+.t3 { transform: rotate(-16deg); }
+.t4 { transform: rotate(-6deg); }
+.t5 { transform: rotate(9deg); }
+.t6 { transform: rotate(20deg); }
+.t7 { transform: rotate(32deg); }
+.t8 { transform: rotate(39deg); }
+
+/* HOJAS */
+
+.hoja {
+    position: absolute;
+    width: 50px;
+    height: 24px;
+
+    border-radius: 100% 0 100% 0;
+
+    background: linear-gradient(
+        140deg,
+        #b0d77c,
+        #4d883c 55%,
+        #183b24
+    );
+
+    box-shadow:
+        inset 2px 2px 5px #ffffff55,
+        1px 3px 5px #0006;
+
+    z-index: 2;
+}
+
+.hoja::after {
+    content: "";
+    position: absolute;
+    width: 85%;
+    height: 1px;
+    top: 50%;
+    left: 5%;
+    background: #d7e7a5aa;
+    transform: rotate(-10deg);
+}
+
+.h1 { left: 55px; bottom: 130px; transform: rotate(20deg); }
+.h2 { left: 235px; bottom: 155px; transform: rotate(165deg); }
+.h3 { left: 85px; bottom: 95px; transform: rotate(15deg); }
+.h4 { left: 225px; bottom: 110px; transform: rotate(170deg); }
+.h5 { left: 145px; bottom: 200px; transform: rotate(70deg); }
+.h6 { left: 180px; bottom: 75px; transform: rotate(150deg); }
+
+/* ROSAS */
+
+.rosa {
+    --base: #c20e39;
+    --luz: #ff899e;
+    --oscuro: #60051e;
+    --centro: #8d092a;
+
+    position: absolute;
+    width: 90px;
+    height: 90px;
+
+    z-index: 5;
+
+    animation: florecer 1.5s backwards;
+    filter: drop-shadow(0 6px 5px #0008);
+}
+
+.rosa.roja {
+    --base: #ce103c;
+    --luz: #ff8ca0;
+    --oscuro: #66051e;
+    --centro: #900526;
+}
+
+.rosa.amarilla {
+    --base: #e7b42d;
+    --luz: #fff1a5;
+    --oscuro: #98600b;
+    --centro: #9b670b;
+}
+
+.rosa.morada {
+    --base: #8835a5;
+    --luz: #e4a7f4;
+    --oscuro: #42134f;
+    --centro: #56216c;
+}
+
+/* PÉTALOS EXTERIORES */
+
+.rosa::before,
+.rosa::after {
+    content: "";
+    position: absolute;
+    width: 55px;
+    height: 66px;
+
+    border-radius: 70% 70% 45% 45%;
+
+    background: linear-gradient(
+        140deg,
+        var(--luz),
+        var(--base) 55%,
+        var(--oscuro)
+    );
+
+    box-shadow:
+        inset 3px 3px 7px #ffffff55,
+        inset -4px -5px 8px #0005;
+}
+
+.rosa::before {
+    left: 5px;
+    top: 12px;
+    transform: rotate(-40deg);
+}
+
+.rosa::after {
+    right: 5px;
+    top: 12px;
+    transform: rotate(40deg);
+}
+
+/* CAPAS INTERNAS */
+
+.rosa span {
+    position: absolute;
+    width: 53px;
+    height: 65px;
+
+    left: 19px;
+    top: 12px;
+
+    border-radius: 70% 70% 45% 45%;
+
+    background: radial-gradient(
+        ellipse at 35% 25%,
+        var(--luz),
+        var(--base) 50%,
+        var(--oscuro)
+    );
+
+    transform: rotate(180deg);
+    box-shadow:
+        inset 3px 3px 6px #ffffff55,
+        inset -3px -4px 7px #0005;
+}
+
+/* CENTRO DE LA ROSA */
+
+.rosa span::before {
+    content: "";
+    position: absolute;
+
+    width: 30px;
+    height: 30px;
+
+    top: 17px;
+    left: 11px;
+
+    border-radius: 50%;
+
+    background: repeating-radial-gradient(
+        circle at 65% 35%,
+        var(--luz) 0 2px,
+        var(--base) 3px 5px,
+        var(--oscuro) 6px 8px
+    );
+
+    border: 1px solid var(--oscuro);
+    box-shadow: 0 2px 5px #0007;
+}
+
+/* POSICIONES */
+
+.r1 { top: 30px; left: 45px; animation-delay: .3s; }
+.r2 { top: 0; left: 125px; animation-delay: .5s; }
+.r3 { top: 30px; left: 210px; animation-delay: .7s; }
+.r4 { top: 95px; left: 10px; animation-delay: .9s; }
+.r5 { top: 90px; left: 90px; animation-delay: 1.1s; }
+.r6 { top: 90px; left: 170px; animation-delay: 1.3s; }
+.r7 { top: 100px; left: 250px; animation-delay: 1.5s; }
+.r8 { top: 160px; left: 55px; animation-delay: 1.7s; }
+.r9 { top: 160px; left: 135px; animation-delay: 1.9s; }
+.r10 { top: 160px; left: 215px; animation-delay: 2.1s; }
+
+/* ENVOLTORIO DEL RAMO */
+
+.envoltorio {
+    position: absolute;
+    width: 230px;
+    height: 180px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 7;
+}
+
+.papel {
+    position: absolute;
+    bottom: 0;
+    height: 165px;
+    width: 140px;
+
+    background: linear-gradient(
+        120deg,
+        #f5d5df,
+        #b77d9b,
+        #f8e2dc
+    );
+
+    filter: drop-shadow(0 5px 5px #0008);
+}
+
+.papel-izquierdo {
+    left: 0;
+    clip-path: polygon(0 0, 100% 15%, 70% 100%, 0 85%);
+}
+
+.papel-derecho {
+    right: 0;
+    clip-path: polygon(0 15%, 100% 0, 100% 85%, 30% 100%);
+}
+
+.papel-frontal {
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        120deg,
+        #fff0e6,
+        #d8a3bc,
+        #fce5ed
+    );
+
+    clip-path: polygon(12% 0, 88% 0, 100% 100%, 50% 82%, 0 100%);
+    z-index: 2;
+}
+
+.lazo {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 48px;
+    z-index: 4;
+    filter: drop-shadow(0 3px 3px #0005);
+}
+
+/* CARTA */
+
+.carta {
+    position: relative;
+    max-width: 700px;
+    width: 95%;
+
+    padding: 45px 35px;
+    margin: 25px auto;
+
+    border: 1px solid #e8b8a4;
+    border-radius: 22px;
+
+    background: linear-gradient(
+        145deg,
+        #54203d,
+        #351329
+    );
+
+    box-shadow:
+        0 0 35px #ff649955,
+        inset 0 0 25px #ffffff08;
+
+    animation: aparecer 2s ease;
+}
+
+.detalle {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #f2c7a0;
+}
+
+.carta h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(42px, 8vw, 65px);
+    color: #ffdaa4;
+    margin: 20px 0;
+    text-shadow: 0 0 15px #ffb44e55;
+}
+
+.separador {
+    color: #f7b7d0;
+    letter-spacing: 10px;
+    margin-bottom: 25px;
+}
+
+.carta p {
+    font-size: 20px;
+    line-height: 1.9;
+    color: #fff0f4;
+    margin-bottom: 20px;
+}
+
+.carta .frase-final {
+    color: #ffd3e1;
+    font-style: italic;
+    font-size: 22px;
+    margin-top: 25px;
+}
+
+.firma {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    color: #ffb5cf;
+    margin-top: 35px;
+    line-height: 1.5;
+}
+
+.firma span {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+}
+
+.final {
+    color: #f7c9d9;
+    font-style: italic;
+    font-size: 17px;
+    margin: 20px 0;
+}
+
+/* PÉTALOS CAYENDO */
+
+.petalo-caida {
+    position: fixed;
+    top: -40px;
+    z-index: 30;
+    pointer-events: none;
+
+    animation: caer linear forwards;
+
+    filter: drop-shadow(0 2px 3px #0005);
+}
+
+@keyframes caer {
+    0% {
+        transform: translate3d(0, -5vh, 0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate3d(100px, 110vh, 0) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ANIMACIONES */
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+@keyframes subirRamo {
+    from {
+        transform: translateY(250px) scale(.4);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes florecer {
+    from {
+        transform: scale(0) rotate(-35deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 450px) {
+
+    .ramo {
+        transform: scale(.85);
+        transform-origin: top center;
+        margin-bottom: -40px;
+    }
+
+    .carta {
+        padding: 30px 20px;
+    }
+
+    .carta p {
+        font-size: 18px;
+        line-height: 1.75;
+    }
+
+    .carta .frase-final {
+        font-size: 20px;
+    }
+
+    .firma {
+        font-size: 34px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
